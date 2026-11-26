@@ -1,4 +1,13 @@
-/* copyright 2013 Sascha Kruse and contributors (see LICENSE for licensing information) */
+/* SPDX-License-Identifier: BSD-3-Clause */
+/**
+ * @file
+ * @ingroup config
+ * @brief Type definitions for settings
+ * @copyright Copyright 2013-2014 Sascha Kruse
+ * @copyright Copyright 2014-2026 Dunst contributors
+ * @license BSD-3-Clause
+ */
+
 #ifndef DUNST_SETTINGS_H
 #define DUNST_SETTINGS_H
 
@@ -12,7 +21,9 @@
 #include "x11/x.h"
 #endif
 
-// Note: Wayland doesn't support hotkeys
+/**
+ * @warning Wayland doesn't support hotkeys
+ */
 struct keyboard_shortcut {
         char *str;
 #ifdef ENABLE_X11
@@ -103,7 +114,7 @@ struct position {
 
 struct settings {
         bool print_notifications;
-        bool per_monitor_dpi;
+        bool per_monitor_dpi; // experimental
         bool stack_duplicates;
         bool hide_duplicate_count;
         char *font;
@@ -146,7 +157,8 @@ struct settings {
         enum vertical_alignment vertical_alignment;
         char **icon_theme; // experimental
         bool enable_recursive_icon_lookup; // experimental
-        bool enable_regex; // experimental
+        bool enable_regex;
+        bool enable_pcre; // experimental
         char *icon_path;
         enum follow_mode f_mode;
         bool always_run_script;
@@ -174,10 +186,12 @@ struct settings {
         enum origin_values origin;
         struct length width;
         struct length height;
-        struct position offset; // NOTE: we rely on the fact that lenght and position are similar
+        /** @note We rely on the fact that lenght and position have the same layout */
+        struct position offset;
         int notification_limit;
         int gap_size;
         int default_pause_level;
+        bool pause_on_mouse_over;
 };
 
 extern struct settings settings;
@@ -188,4 +202,3 @@ void load_settings(char **const config_paths);
 void settings_free(struct settings *s);
 
 #endif
-/* vim: set ft=c tabstop=8 shiftwidth=8 expandtab textwidth=0: */

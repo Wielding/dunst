@@ -1,3 +1,12 @@
+/* SPDX-License-Identifier: BSD-3-Clause */
+/**
+ * @file
+ * @ingroup utils
+ * @brief Generic graphics backend wrapper
+ * @copyright Copyright 2020-2026 Dunst contributors
+ * @license BSD-3-Clause
+ */
+
 #ifndef DUNST_OUTPUT_H
 #define DUNST_OUTPUT_H
 
@@ -79,4 +88,3 @@ const struct output* output_create(bool force_xwayland);
 bool is_running_wayland(void);
 
 #endif
-/* vim: set ft=c tabstop=8 shiftwidth=8 expandtab textwidth=0: */

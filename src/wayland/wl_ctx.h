@@ -1,3 +1,12 @@
+/* SPDX-License-Identifier: BSD-3-Clause */
+/**
+ * @file
+ * @ingroup wayland
+ * @brief Wayland context tracking
+ * @copyright Copyright 2024-2026 Dunst contributors
+ * @license BSD-3-Clause
+ */
+
 #ifndef DUNST_WL_PRIVATE_H_
 #define DUNST_WL_PRIVATE_H_
 
@@ -57,6 +66,6 @@ struct wl_ctx {
 extern struct wl_ctx ctx;
 
 void set_dirty(void);
+void wl_teardown_surface(void);
 
 #endif
-/* vim: set ft=c tabstop=8 shiftwidth=8 expandtab textwidth=0: */

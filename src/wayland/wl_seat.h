@@ -1,3 +1,12 @@
+/* SPDX-License-Identifier: BSD-3-Clause */
+/**
+ * @file
+ * @ingroup wayland
+ * @brief Wayland seat managment
+ * @copyright Copyright 2024-2026 Dunst contributors
+ * @license BSD-3-Clause
+ */
+
 #ifndef DUNST_WL_SEAT_H
 #define DUNST_WL_SEAT_H
 
@@ -48,4 +57,3 @@ void destroy_seat(struct dunst_seat *seat);
 void add_seat_to_idle_handler(struct dunst_seat *seat);
 
 #endif
-/* vim: set ft=c tabstop=8 shiftwidth=8 expandtab textwidth=0: */

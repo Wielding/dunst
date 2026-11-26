@@ -1,3 +1,10 @@
+/* SPDX-License-Identifier: BSD-3-Clause */
+/**
+ * @file
+ * @copyright Copyright 2021-2026 Dunst contributors
+ * @license BSD-3-Clause
+ */
+
 #define _POSIX_C_SOURCE 200112L
 #include "wl_output.h"
 
@@ -91,6 +98,12 @@ void create_output(struct wl_registry *registry, uint32_t global_name, uint32_t 
 }
 
 void destroy_output(struct dunst_output *output) {
+        // sway < 1.11 doesn't send zwlr_layer_surface_v1.closed here, which
+        // leaves a pending frame callback that never fires
+        bool drop_surface = (ctx.surface != NULL || ctx.layer_surface != NULL) &&
+                            (ctx.layer_surface_output == output ||
+                             ctx.surface_output == output);
+
         if (ctx.surface_output == output) {
                 ctx.surface_output = NULL;
         }
@@ -98,8 +111,13 @@ void destroy_output(struct dunst_output *output) {
                 ctx.layer_surface_output = NULL;
         }
         wl_list_remove(&output->link);
+
+        if (drop_surface) {
+                LOG_D("Output with our surface is gone, dropping the surface");
+                wl_teardown_surface();
+        }
+
         wl_output_destroy(output->wl_output);
         g_free(output->name);
         g_free(output);
 }
-/* vim: set ft=c tabstop=8 shiftwidth=8 expandtab textwidth=0: */

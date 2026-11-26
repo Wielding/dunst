@@ -15,14 +15,21 @@ SERVICEDIR_SYSTEMD ?= ${PREFIX}/lib/systemd/user
 EXTRA_CFLAGS ?=
 
 DOXYGEN ?= doxygen
-FIND ?= find
 GCOVR ?= gcovr
 GIT ?= git
 PKG_CONFIG ?= pkg-config
 POD2MAN ?= pod2man
-SED ?= sed
 SYSTEMDAEMON ?= systemd
 VALGRIND ?= valgrind
+
+# Provided for compatibility with BSDs
+# You will need to prepend g's to these programs
+INSTALL ?= install
+MAKE ?= make
+FIND ?= find
+SED ?= sed
+AWK ?= awk
+RMDIR ?= rmdir
 
 # Disable systemd service file installation,
 # if you don't want to use systemd albeit installed
@@ -51,18 +58,24 @@ ENABLE_X11= -DENABLE_X11
 endif
 
 # flags
-DEFAULT_CPPFLAGS = -Wno-gnu-zero-variadic-macro-arguments -D_DEFAULT_SOURCE -DVERSION=\"${VERSION}\" -DSYSCONFDIR=\"${SYSCONFDIR}\" ${ENABLE_WAYLAND} ${ENABLE_X11}
-DEFAULT_CFLAGS   = -g -std=gnu11 -pedantic -Wall -Wno-overlength-strings -Os ${EXTRA_CFLAGS}
+DEFAULT_CPPFLAGS = -D_DEFAULT_SOURCE -DVERSION=\"${VERSION}\" -DSYSCONFDIR=\"${SYSCONFDIR}\" ${ENABLE_WAYLAND} ${ENABLE_X11}
+DEFAULT_CFLAGS   = -g -std=gnu11 -pedantic -Wall -Wno-overlength-strings -Wno-expansion-to-defined -Os
 DEFAULT_LDFLAGS  = -lm -lrt
 
 CPPFLAGS_DEBUG :=
 CFLAGS_DEBUG   := -O0
 LDFLAGS_DEBUG  :=
 
+ifeq ($(CC),clang)
+DEFAULT_CFLAGS += -Wno-gnu-zero-variadic-macro-arguments -Wno-unknown-warning-option -Wno-c2y-extensions -Wno-c2x-extensions
+endif
+
+DEFAULT_CFLAGS += ${EXTRA_CFLAGS}
+
 pkg_config_packs := gio-2.0 \
                     gdk-pixbuf-2.0 \
                     "glib-2.0 >= 2.44" \
-                    pangocairo \
+                    pangocairo
 
 ifneq (0,${WAYLAND})
 pkg_config_packs += wayland-client

@@ -1,3 +1,12 @@
+/* SPDX-License-Identifier: BSD-3-Clause */
+/**
+ * @file
+ * @ingroup wayland
+ * @brief Wayland foreign toplevel support
+ * @copyright Copyright 2021-2026 Dunst contributors
+ * @license BSD-3-Clause
+ */
+
 #ifndef DUNST_FOREIGN_TOPLEVEL_H
 #define DUNST_FOREIGN_TOPLEVEL_H
 #include <wayland-client.h>
@@ -29,5 +38,5 @@ struct toplevel_output {
 extern const struct zwlr_foreign_toplevel_manager_v1_listener toplevel_manager_impl;
 
 extern struct wl_list toplevel_list;
+
 #endif
-/* vim: set ft=c tabstop=8 shiftwidth=8 expandtab textwidth=0: */

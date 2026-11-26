@@ -1,3 +1,12 @@
+/* SPDX-License-Identifier: BSD-3-Clause */
+/**
+ * @file
+ * @ingroup input
+ * @brief Input handling for mouse events
+ * @copyright Copyright 2020-2026 Dunst contributors
+ * @license BSD-3-Clause
+ */
+
 #ifndef DUNST_INPUT_H
 #define DUNST_INPUT_H
 
@@ -15,4 +24,3 @@
 void input_handle_click(unsigned int button, bool button_down, int mouse_x, int mouse_y);
 
 #endif
-/* vim: set ft=c tabstop=8 shiftwidth=8 expandtab textwidth=0: */

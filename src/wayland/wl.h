@@ -1,3 +1,12 @@
+/* SPDX-License-Identifier: BSD-3-Clause */
+/**
+ * @file
+ * @ingroup wayland
+ * @brief Wayland window managment
+ * @copyright Copyright 2020-2026 Dunst contributors
+ * @license BSD-3-Clause
+ */
+
 #ifndef DUNST_WL_H
 #define DUNST_WL_H
 
@@ -28,5 +37,5 @@ bool wl_have_fullscreen_window(void);
 // should be multiplied by this value, but don't use it to multiply other
 // values. All sizes should be in unscaled units.
 double wl_get_scale(void);
+
 #endif
-/* vim: set ft=c tabstop=8 shiftwidth=8 expandtab textwidth=0: */

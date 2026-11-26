@@ -1,4 +1,12 @@
-/* copyright 2013 Sascha Kruse and contributors (see LICENSE for licensing information) */
+/* SPDX-License-Identifier: BSD-3-Clause */
+/**
+ * @file
+ * @ingroup main
+ * @brief Main event loop logic
+ * @copyright Copyright 2011-2014 Sascha Kruse
+ * @copyright Copyright 2014-2026 Dunst contributors
+ * @license BSD-3-Clause
+ */
 
 #ifndef DUNST_DUNST_H
 #define DUNST_DUNST_H
@@ -17,12 +25,14 @@ struct dunst_status {
         bool fullscreen; //!< a fullscreen window is currently focused
         int pause_level;    //!< current pause level. 0 = all notifications come through, 100 = no notifications come through
         bool idle;       //!< set true if the user is idle
+        bool mouse_over; //!< set true if the mouse is over the notification window
 };
 
 enum dunst_status_field {
         S_FULLSCREEN,
         S_IDLE,
         S_PAUSE_LEVEL,
+        S_MOUSE_OVER,
 };
 
 extern char **config_paths;
@@ -32,10 +42,8 @@ extern char **config_paths;
  * @param field The field to change in the global status structure
  * @param value Anything boolean or DO_TOGGLE to toggle the current value
  */
-void dunst_status(const enum dunst_status_field field,
-                  bool value);
-void dunst_status_int(const enum dunst_status_field field,
-                  int value);
+void dunst_status(const enum dunst_status_field field, bool value);
+void dunst_status_int(const enum dunst_status_field field, int value);
 
 struct dunst_status dunst_status_get(void);
 
@@ -52,4 +60,3 @@ gboolean unpause_signal(gpointer data);
 gboolean quit_signal(gpointer data);
 
 #endif
-/* vim: set ft=c tabstop=8 shiftwidth=8 expandtab textwidth=0: */

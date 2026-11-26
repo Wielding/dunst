@@ -1,3 +1,10 @@
+/* SPDX-License-Identifier: BSD-3-Clause */
+/**
+ * @file
+ * @copyright Copyright 2020-2026 Dunst contributors
+ * @license BSD-3-Clause
+ */
+
 #include "output.h"
 #include "log.h"
 
@@ -107,4 +114,3 @@ const struct output* output_create(bool force_xwayland)
 
         DIE("No applicable ouput was found (X11, Wayland)");
 }
-/* vim: set ft=c tabstop=8 shiftwidth=8 expandtab textwidth=0: */

@@ -1,5 +1,15 @@
+/* SPDX-License-Identifier: BSD-3-Clause */
+/**
+ * @file
+ * @ingroup wayland
+ * @brief Wayland output wrapper
+ * @copyright Copyright 2021-2026 Dunst contributors
+ * @license BSD-3-Clause
+ */
+
 #ifndef DUNST_WL_OUTPUT_H
 #define DUNST_WL_OUTPUT_H
+
 #include <stdint.h>
 #include <stdbool.h>
 #include <wayland-client.h>
@@ -22,4 +32,3 @@ void create_output(struct wl_registry *registry, uint32_t global_name, uint32_t 
 void destroy_output(struct dunst_output *seat);
 
 #endif
-/* vim: set ft=c tabstop=8 shiftwidth=8 expandtab textwidth=0: */
