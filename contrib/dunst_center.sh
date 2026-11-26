@@ -19,7 +19,6 @@
 # This script requires the following packages:
 # - fuzzel
 # - jq
-# - busctl
 #
 #################################################################################
 
