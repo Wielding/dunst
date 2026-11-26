@@ -48,6 +48,8 @@ if [ ${#entries[@]} -eq 0 ]; then
     exit
 fi
 
+
+
 fuzzel_input=""
 
 for key in "${!entries[@]}"; do
@@ -75,7 +77,9 @@ for line in "${lines[@]}"; do
             notification_lines+=("$line")
         fi
     fi
-done    
+done
+
+
 
 fuzzel_choices=""
 
@@ -86,7 +90,7 @@ for line in "${notification_lines[@]}"; do
     fi
 done
 
-fuzzel_output=$(echo -e -n "$fuzzel_choices" | fuzzel --output HDMI-A-3 -p "select action:" -d)
+fuzzel_output=$(echo -e -n "$fuzzel_choices" | fuzzel --output HDMI-A-3 -p "select action:" -d --cache="$HOME/.cache/fuzzel/dunst_center.${items[2]}")
 
 if [ -z "$fuzzel_output" ]; then
     exit
